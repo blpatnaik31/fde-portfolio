@@ -124,7 +124,7 @@ python3 app.py   # http://localhost:5050`,
   {
     slug: "artha-ai",
     number: "03",
-    title: "Artha.ai: from the finance tool I run every day to a working household MVP",
+    title: "Artha.ai™: from the finance tool I run every day to a working household MVP",
     kicker: "Live tool · local MVP running",
     summary: "My own finance automation is becoming a read-only household money app. After six planning workstreams, a local MVP now runs on real bank exports: it finds true cash flow, recurring charges and overlaps, and forecasts each account's balance until the next paycheck lands.",
     headline: "Local MVP live, 27 golden tests, 0 real data in the repo",
@@ -180,7 +180,7 @@ python3 app.py   # http://localhost:5050`,
       "AI categorization behind the prompt-injection gate, then an outside security review before any hosted build.",
     ],
     why: "It is the forward-deployed pattern carried end to end: a tool I built for a problem I feel every month, run through discovery, security, and design discipline, then shipped as a working MVP and hardened against my own real data the way I would with a customer's. Happy to demo the MVP on the synthetic household and walk through the trade-offs.",
-    notice: "© 2026 Lokapati Patnaik. All rights reserved. Artha.ai, this write-up, its diagrams, and the product plan, specifications, designs and code behind it are the author's original work. They are shared here for portfolio review only. No license is granted to copy, adapt, or use them to build a product or service without written permission.",
+    notice: "© 2026 Lokapati Patnaik. All rights reserved. Artha.ai™ is a trademark of Lokapati Patnaik. Artha.ai, this write-up, its diagrams, and the product plan, specifications, designs and code behind it are the author's original work. They are shared here for portfolio review only. No license is granted to copy, adapt, or use them to build a product or service without written permission.",
   },
 ];
 

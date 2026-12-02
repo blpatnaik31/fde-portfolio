@@ -1,4 +1,4 @@
-# Artha.ai: from a personal finance tool to a working household MVP
+# Artha.ai™: from a personal finance tool to a working household MVP
 
 A personal finance automation platform I built and use myself, now being built as a product. The name (Sanskrit/Telugu, roughly "wealth" or "meaningful pursuit of resources") reflects the goal: automate the tedious parts of tracking money so the only decisions left are the ones that matter.
 
@@ -69,6 +69,6 @@ The live tool is a personal codebase that isn't packaged for release. The produc
 
 ## Copyright
 
-© 2026 Lokapati Patnaik. All rights reserved.
+© 2026 Lokapati Patnaik. All rights reserved. Artha.ai™ is a trademark of Lokapati Patnaik.
 
 Artha.ai, this write-up, its diagrams, and the product plan, specifications, designs and code behind it are the author's original work. They are shared here for portfolio review only. No license is granted to copy, adapt, or use them to build a product or service without written permission. For permission, contact the author through the [portfolio site](https://blpatnaik31.github.io/fde/).
