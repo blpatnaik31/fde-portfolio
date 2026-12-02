@@ -2,7 +2,7 @@
 
 **Live site: [blpatnaik31.github.io/fde](https://blpatnaik31.github.io/fde/)** · Companion: [TPM portfolio](https://blpatnaik31.github.io/tpm/) · [All portfolios](https://blpatnaik31.github.io/)
 
-Senior Product Manager / Technical Program Manager, 13+ years in healthcare IT and medical devices, currently a Product Owner on an AI-platform team. I've spent most of my career on the delivery/program side of technical builds — but I also build. This repo is three examples: two real, runnable systems and one honest writeup of a live personal project.
+Senior Product Manager / Technical Program Manager, 13+ years in healthcare IT and medical devices, currently a Product Owner on an AI-platform team. I've spent most of my career on the delivery/program side of technical builds — but I also build. This repo is three examples: two real, runnable systems and one honest writeup of a live personal project that's now a working MVP.
 
 I care about the same things this portfolio is trying to demonstrate: deterministic-first design (don't reach for an LLM when a plain function solves the problem correctly), honest evaluation over a slick-looking demo, and a human gate that's structurally enforced, not just documented.
 
@@ -12,7 +12,7 @@ I care about the same things this portfolio is trying to demonstrate: determinis
 |---|---|---|
 | [`agentic-delivery-tooling/`](agentic-delivery-tooling/) | Clean-room reconstruction of a human-gated backlog-triage agent pattern I designed and shipped in my current role, plus a sample of the reusable PO/PM skill pack | Runnable, no dependencies beyond stdlib |
 | [`healthcare-agent-rag/`](healthcare-agent-rag/) | RAG system over synthetic healthcare prior-authorization policies, with a real evaluation harness (retrieval hit@3, MRR, keyword coverage, latency, cost) — includes an honestly-documented, caught-but-unfixed failure mode | Runnable, `pip install -r requirements.txt`, no API key required |
-| [`artha-ai/`](artha-ai/) | Writeup of a live personal finance automation tool (Plaid + n8n) I built and use myself | Writeup (codebase not structured for public release yet) |
+| [`artha-ai/`](artha-ai/) | A live personal finance automation tool (Plaid + n8n) I built and use myself, now a read-only household money app with a working local MVP | Writeup (product repo is private; demo on request) |
 
 ## Website
 

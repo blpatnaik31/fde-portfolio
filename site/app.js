@@ -124,56 +124,62 @@ python3 app.py   # http://localhost:5050`,
   {
     slug: "artha-ai",
     number: "03",
-    title: "Artha.ai: from the finance tool I run every day to a product plan",
-    kicker: "Live tool · product in planning",
-    summary: "My own finance automation is now being planned as a read-only household money app. Six workstreams cover the business case, pricing, security, architecture, a design system, and wireframes, run as a delivery program with every decision written down.",
-    headline: "6 workstreams, 0 real data in the repo",
-    status: "Live personal tool · productization in planning",
-    tags: ["Product planning", "Security", "Automation", "Fintech"],
+    title: "Artha.ai: from the finance tool I run every day to a working household MVP",
+    kicker: "Live tool · local MVP running",
+    summary: "My own finance automation is becoming a read-only household money app. After six planning workstreams, a local MVP now runs on real bank exports: it finds true cash flow, recurring charges and overlaps, and forecasts each account's balance until the next paycheck lands.",
+    headline: "Local MVP live, 27 golden tests, 0 real data in the repo",
+    status: "Live personal tool · local MVP v0.1 in use",
+    tags: ["Product build", "Security", "Automation", "Fintech"],
     filters: ["Automation"],
-    problem: "Budgeting apps get multi-account households wrong. They count transfers and credit-line draws as income, list the same kind of service billed on three different cards as three unrelated charges, and inherit the bank's wrong categories. My personal tool fixed this for my own money. The question now is whether it can become a product other households trust with their financial data. The name comes from the Sanskrit for wealth, or the meaningful pursuit of resources.",
+    problem: "Budgeting apps get multi-account households wrong. They count transfers and credit-line draws as income, list the same kind of service billed on three different cards as three unrelated charges, inherit the bank's wrong categories, and can't tell you whether checking will dip below your floor before payday. My personal tool fixed this for my own money. The question now is whether it can become a product other households trust with their financial data. The name comes from the Sanskrit for wealth, or the meaningful pursuit of resources.",
     approach: [
-      "Ran productization as a delivery program: six workstreams in a private repo linked to a GitHub Project, with 65 tracked issues, architecture decision records, and a running log of steps, guardrails, and missteps.",
+      "Ran productization as a delivery program: six workstreams (business case, pricing, security, architecture, design system, wireframes) in a private repo linked to a GitHub Project, with 91 tracked issues, architecture decision records, and a running log of steps, guardrails, and missteps.",
       "Decided what the system will never do before designing it: never move money, and never store bank logins, full account numbers, card numbers, or SSNs. Every later design choice is checked against that list.",
-      "Kept the engine deterministic: transfer pairing, credit-draw exclusion, recurring-charge detection, and overlap grouping are rules with reason codes. The LLM only maps unknown merchants and answers questions over totals. Its output is treated as untrusted, and 12 prompt-injection test cases are written as the release gate for the AI layer, ready before any AI code exists.",
-      "Built a unit-economics model before setting prices. It showed bank-connection fees, not AI, drive cost, which reshaped the tiers and made the free tier import-only.",
-      "Designed a full file-import mode, so a household gets the whole review without connecting a bank. A step-by-step gap check against my own monthly review produced nine follow-up specs.",
-      "Synthetic data only. A CI data guard rejects card numbers, routing and account numbers, SSN-shaped values, and secrets, and its own test suite documents what it misses. Tests also keep the published pricing numbers in line with the model, and the design tokens at WCAG AA in both themes.",
+      "Built a local MVP that runs on my own computer with a zero-dependency Node server: CSV, OFX and QFX import (last four digits only), deterministic pairing of transfers, card payments and credit draws with reasons, recurring series and overlaps by service type, a review queue of eight finding types, and a paycheck plan fitted to past deposits. It listens on 127.0.0.1 only, needs a per-run token, and makes no outbound calls.",
+      "Added a balance forecast that plans from the day the paycheck lands: it reads ledger balances from the exports, walks each checking and savings account day by day through the next two paychecks against a per-account floor, and lists the bills to pre-fund before the deposit.",
+      "Ran the MVP over my own household's exports, turned what it got wrong into de-identified requirements, and fixed each gap test-first: pending rows that duplicated posted ones, unknown merchants that missed overlaps, provider switches, and two bills from one merchant.",
+      "Kept the engine deterministic: every number comes from rules with reason codes. The LLM will only map unknown merchants and answer questions over totals, as untrusted output, with 12 prompt-injection cases already written as the release gate for the AI layer.",
+      "Synthetic data only. A CI data guard rejects card numbers, routing and account numbers, SSN-shaped values, and secrets, and its own tests document what it misses. Real exports stay in a private folder outside the repo, and every golden case uses a made-up household.",
     ],
     diagram: {
-      label: "Planned product flow: bank connection or file import, a deterministic engine, AI proposals, and a person who confirms",
+      label: "MVP flow: file import, a deterministic engine, a review queue a person works through, and a paycheck plan with a balance forecast",
       stages: [
         { step: "Sources", nodes: [
-          { kind: "external", title: "Bank connection", detail: "Read-only aggregator, optional" },
-          { kind: "data", title: "File import", detail: "CSV, OFX or QFX from each bank; works on every plan" },
+          { kind: "data", title: "File import", detail: "CSV, OFX or QFX from each bank and card; built" },
+          { kind: "external", title: "Bank connection", detail: "Read-only aggregator, optional; planned" },
         ] },
-        { step: "Clean", nodes: [{ kind: "code", title: "Deterministic engine", detail: "Pairs transfers, sets aside credit draws, finds recurring charges and overlaps" }], note: "Every exclusion carries a reason the user can open" },
-        { step: "Suggest", nodes: [{ kind: "llm", title: "AI proposals", detail: "Unknown merchants and questions over totals; output schema-checked" }] },
-        { step: "Confirm", nodes: [{ kind: "human", title: "Household decides", detail: "Accepts or fixes a label once for every charge from that merchant" }] },
-        { step: "Use", nodes: [{ kind: "output", title: "True cash flow", detail: "Real income and spending, overlaps, a cancel checklist" }] },
+        { step: "Clean", nodes: [{ kind: "code", title: "Deterministic engine", detail: "Pairs transfers and card payments, sets aside credit draws, finds recurring charges and overlaps" }], note: "Every exclusion carries a reason the user can open" },
+        { step: "Review", nodes: [
+          { kind: "human", title: "Household decides", detail: "Fixes a label or P2P payee once, confirms switches and moved subscriptions" },
+          { kind: "llm", title: "AI proposals", detail: "Unknown merchants and questions over totals; planned, output schema-checked" },
+        ] },
+        { step: "Plan", nodes: [{ kind: "code", title: "Paycheck plan and forecast", detail: "Pay schedule fitted to deposits, day-by-day balance against each account's floor" }] },
+        { step: "Use", nodes: [{ kind: "output", title: "True cash flow", detail: "Real income and spending, overlaps, a cancel checklist, what to pre-fund before payday" }] },
       ],
-      caption: "Read-only by design: nothing in the system can move money, and the AI writes only proposals.",
+      caption: "Read-only by design: nothing in the system can move money, the data stays on the computer, and the AI will write only proposals.",
     },
     outcomes: [
-      ["6", "workstreams planned, from business case to wireframes"],
-      ["65", "tracked issues across 4 milestones"],
-      ["12", "prompt-injection cases written before the AI layer"],
+      ["27", "golden tests on a synthetic household, run in CI"],
+      ["91", "tracked issues across six workstreams"],
+      ["4", "detection gaps found on real data and fixed test-first"],
       ["0", "real transactions in the repo"],
     ],
+    findingsTitle: "What planning and building changed",
     findings: [
       ["The first price failed the model.", "At the original price, margin and LTV:CAC were too thin once bank-connection fees were counted. The plan now prices higher, caps synced institutions per tier, and keeps the free tier import-only."],
-      ["AI is not the cost.", "Caching categorization per merchant brings it under a cent per user per month. The real variable cost is the bank-connection service."],
+      ["The bank connection should be optional.", "Walking through my own monthly review showed most of it works from file imports alone, so the MVP is import-only and the review still holds up."],
+      ["Real data found what synthetic data didn't.", "Running the MVP on my own exports surfaced four gaps the made-up household never hit. Each was reproduced as a failing golden test before the fix, and the main household's outputs were checked byte-identical afterward."],
+      ["A forecast is only as good as its anchor.", "Browser testing caught the forecast subtracting rent twice when a typed balance was newer than the last import. The rule now assumes a newer balance already includes bills due in between, and a test holds it."],
       ["A rule was letting the AI skip the human.", "Auditing the specs against these principles found that an AI merchant mapping could become trusted automatically. Now nothing the model suggests applies until people confirm it."],
-      ["The bank connection should be optional.", "Walking through my own monthly review showed most of it works from file imports alone, so import became a first-class path instead of a fallback."],
-      ["Exact-value scans are not enough for privacy.", "Twice, example numbers copied from my own finances slipped into draft docs and were caught in review before commit. The pattern guard couldn't catch that kind of leak, so its tests now say so, and examples are invented deliberately and checked for identifying patterns, not just exact values."],
+      ["Exact-value scans are not enough for privacy.", "Example numbers and bill days echoing my own finances slipped into drafts more than once and were caught in review before commit. Insights from my household now pass through a de-identified requirements doc, and examples are checked for identifying patterns, not just exact values."],
     ],
     next: [
-      "8 to 12 discovery interviews and 5 moderated usability sessions on the low-fi wireframes, all using a synthetic household.",
-      "Real quotes from bank-connection providers to replace the model's estimates.",
-      "An outside security review of token encryption and sign-in before any build.",
-      "A brand decision, then hi-fi screens and an MVP that starts with file import.",
+      "Data-quality rules from the household review: native source wins over linked views, one identity for a reissued card, and source precedence when a summary and an account page disagree.",
+      "Possible duplicate charges, annual renewals coming due, and cumulative price creep in the review queue.",
+      "Discovery interviews and usability sessions on the MVP with a synthetic household.",
+      "AI categorization behind the prompt-injection gate, then an outside security review before any hosted build.",
     ],
-    why: "It is the forward-deployed pattern carried one step further: a tool I built for a problem I feel every month, now run through the same discovery, security, and design discipline I would bring to a customer. Happy to walk through the plan, the trade-offs, and the live tool.",
+    why: "It is the forward-deployed pattern carried end to end: a tool I built for a problem I feel every month, run through discovery, security, and design discipline, then shipped as a working MVP and hardened against my own real data the way I would with a customer's. Happy to demo the MVP on the synthetic household and walk through the trade-offs.",
   },
 ];
 
@@ -289,7 +295,7 @@ function projectExtras(item) {
     html += `<section class="detail-section"><h2>What the eval caught</h2><ol class="lesson-list">${item.lessons.map(([title, body]) => `<li><strong>${title}</strong> ${body}</li>`).join("")}</ol></section>`;
     html += `<section class="detail-section"><h2>Per-question results</h2><div class="skills-table-wrap"><table class="skills-table eval-table"><thead><tr><th>ID</th><th>Question</th><th>Reciprocal rank</th><th>Keyword coverage</th></tr></thead><tbody>${item.evalRows.map(([id, q, rr, kw]) => `<tr><td>${id}</td><td>${q}</td><td class="num">${rr}</td><td class="num${kw === "0%" ? " miss" : ""}">${kw}</td></tr>`).join("")}</tbody></table></div><p style="font-size:0.78rem;color:var(--ink-faint);margin-top:0.9rem">Extractive mode, no API key set. All policy documents are synthetic, written for this demo.</p></section>`;
   }
-  if (item.findings) html += `<section class="detail-section"><h2>What the planning changed</h2><ol class="lesson-list">${item.findings.map(([title, body]) => `<li><strong>${title}</strong> ${body}</li>`).join("")}</ol></section>`;
+  if (item.findings) html += `<section class="detail-section"><h2>${item.findingsTitle || "What the planning changed"}</h2><ol class="lesson-list">${item.findings.map(([title, body]) => `<li><strong>${title}</strong> ${body}</li>`).join("")}</ol></section>`;
   if (item.next) html += `<section class="detail-section"><h2>${item.findings ? "What comes next" : "What I'd harden next"}</h2><ul>${item.next.map((n) => `<li>${n}</li>`).join("")}</ul></section>`;
   if (item.production) html += `<section class="detail-section"><h2>In production</h2><div class="scope-note"><strong>Clean-room reconstruction.</strong><br>${item.production}</div></section>`;
   if (item.skills) html += `<section class="detail-section"><h2>Skill pack sample</h2><p>Five of the 13 reusable PO/PM skills I run day to day, written as standalone Markdown skill definitions.</p>${tagList(item.skills)}</section>`;
