@@ -180,6 +180,7 @@ python3 app.py   # http://localhost:5050`,
       "AI categorization behind the prompt-injection gate, then an outside security review before any hosted build.",
     ],
     why: "It is the forward-deployed pattern carried end to end: a tool I built for a problem I feel every month, run through discovery, security, and design discipline, then shipped as a working MVP and hardened against my own real data the way I would with a customer's. Happy to demo the MVP on the synthetic household and walk through the trade-offs.",
+    notice: "© 2026 Lokapati Patnaik. All rights reserved. Artha.ai, this write-up, its diagrams, and the product plan, specifications, designs and code behind it are the author's original work. They are shared here for portfolio review only. No license is granted to copy, adapt, or use them to build a product or service without written permission.",
   },
 ];
 
@@ -300,6 +301,7 @@ function projectExtras(item) {
   if (item.production) html += `<section class="detail-section"><h2>In production</h2><div class="scope-note"><strong>Clean-room reconstruction.</strong><br>${item.production}</div></section>`;
   if (item.skills) html += `<section class="detail-section"><h2>Skill pack sample</h2><p>Five of the 13 reusable PO/PM skills I run day to day, written as standalone Markdown skill definitions.</p>${tagList(item.skills)}</section>`;
   if (item.why) html += `<section class="detail-section"><h2>Why it's here</h2><p>${item.why}</p></section>`;
+  if (item.notice) html += `<section class="detail-section rights-notice" aria-label="Copyright notice"><h2>Copyright</h2><p>${item.notice}</p></section>`;
   return html;
 }
 
