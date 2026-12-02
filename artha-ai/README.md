@@ -66,3 +66,9 @@ Data-quality rules from the household review (native source wins, one identity f
 ## Status
 
 The live tool is a personal codebase that isn't packaged for release. The product plan and the local MVP live in a private repo. Happy to demo the MVP on the synthetic household and walk through either in depth.
+
+## Copyright
+
+© 2026 Lokapati Patnaik. All rights reserved.
+
+Artha.ai, this write-up, its diagrams, and the product plan, specifications, designs and code behind it are the author's original work. They are shared here for portfolio review only. No license is granted to copy, adapt, or use them to build a product or service without written permission. For permission, contact the author through the [portfolio site](https://blpatnaik31.github.io/fde/).
