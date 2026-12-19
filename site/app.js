@@ -1,5 +1,3 @@
-const REPO = "https://github.com/blpatnaik31/fde-portfolio/tree/main";
-
 const projects = [
   {
     slug: "agentic-delivery-tooling",
@@ -308,14 +306,14 @@ function projectExtras(item) {
 function renderProject(slug) {
   const item = projects.find((p) => p.slug === slug);
   if (!item) return renderNotFound();
-  main.innerHTML = `<section class="detail-hero"><div class="container"><span class="eyebrow">${item.kicker} · Project ${item.number}</span><h1>${item.title}</h1><p class="lede">${item.summary}</p><div class="detail-meta"><div class="meta-item"><small>Status</small><span>${item.status}</span></div><div class="meta-item"><small>Stack</small><span>${item.tags.join(" · ")}</span></div><div class="meta-item"><small>Source</small><span><a href="${REPO}/${item.slug}" target="_blank" rel="noreferrer">GitHub ↗</a></span></div></div></div></section>
+  main.innerHTML = `<section class="detail-hero"><div class="container"><span class="eyebrow">${item.kicker} · Project ${item.number}</span><h1>${item.title}</h1><p class="lede">${item.summary}</p><div class="detail-meta"><div class="meta-item"><small>Status</small><span>${item.status}</span></div><div class="meta-item"><small>Stack</small><span>${item.tags.join(" · ")}</span></div></div></div></section>
   <div class="container detail-layout"><article class="detail-content">
     <section class="detail-section"><h2>The problem</h2><p>${item.problem}</p></section>
     <section class="detail-section"><h2>Architecture</h2>${diagram(item.diagram)}</section>
     <section class="detail-section"><h2>The approach</h2><ul>${item.approach.map((step) => `<li>${step}</li>`).join("")}</ul></section>
     <section class="detail-section"><h2>By the numbers</h2><div class="outcomes-grid">${item.outcomes.map(([value, label]) => `<div class="outcome-card"><span class="outcome-value">${value}</span><span class="outcome-label">${label}</span></div>`).join("")}</div></section>
     ${projectExtras(item)}
-    ${item.run ? `<section class="detail-section"><h2>Run it</h2>${code(item.run)}<div class="button-row"><a class="button button-primary" href="${REPO}/${item.slug}" target="_blank" rel="noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a></div></section>` : ""}
+    ${item.run ? `<section class="detail-section"><h2>Run it</h2>${code(item.run)}</section>` : ""}
   </article><aside class="detail-sidebar"><div class="side-label">More projects</div><div class="side-list">${projects.filter((o) => o.slug !== item.slug).map((o) => `<a href="#/projects/${o.slug}">${o.number} · ${o.kicker}</a>`).join("")}</div><div class="side-label">Program delivery</div><div class="side-list"><a href="https://blpatnaik31.github.io/tpm/">TPM portfolio →</a></div></aside></div>`;
 }
 
