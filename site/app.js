@@ -124,42 +124,63 @@ python3 app.py   # http://localhost:5050`,
   {
     slug: "artha-ai",
     number: "03",
-    title: "Artha.ai: personal finance automation I run every day",
-    kicker: "Live personal project",
-    summary: "Plaid bank syncing and an n8n receipt-parsing workflow, wired into the rest of my planning stack and running continuously on my own money.",
-    headline: "Live, used daily",
-    status: "Writeup · code not yet packaged for release",
-    tags: ["Automation", "Plaid", "n8n", "Integrations"],
+    title: "Artha.ai: from the finance tool I run every day to a working household MVP",
+    kicker: "Live tool · local MVP running",
+    summary: "My own finance automation is becoming a read-only household money app. After six planning workstreams, a local MVP now runs on real bank exports: it finds true cash flow, recurring charges and overlaps, and forecasts each account's balance until the next paycheck lands.",
+    headline: "Local MVP live, 27 golden tests, 0 real data in the repo",
+    status: "Live personal tool · local MVP v0.1 in use",
+    tags: ["Product build", "Security", "Automation", "Fintech"],
     filters: ["Automation"],
-    problem: "Tracking money by hand means CSV exports, retyped receipts, and data stuck in a siloed app. The goal was to automate the routine parts so the only decisions left are the ones that matter. The name comes from the Sanskrit for wealth, or the meaningful pursuit of resources.",
+    problem: "Budgeting apps get multi-account households wrong. They count transfers and credit-line draws as income, list the same kind of service billed on three different cards as three unrelated charges, inherit the bank's wrong categories, and can't tell you whether checking will dip below your floor before payday. My personal tool fixed this for my own money. The question now is whether it can become a product other households trust with their financial data. The name comes from the Sanskrit for wealth, or the meaningful pursuit of resources.",
     approach: [
-      "Bank transactions sync across accounts through Plaid instead of manual exports.",
-      "Receipts arriving as photos or email run through an n8n workflow (capture, parse, structure) with no human in the loop for the routine case.",
-      "Structured data lands in Notion alongside Gmail, Google Calendar, and Google Drive, where the rest of my planning already lives.",
+      "Ran productization as a delivery program: six workstreams (business case, pricing, security, architecture, design system, wireframes) in a private repo linked to a GitHub Project, with 91 tracked issues, architecture decision records, and a running log of steps, guardrails, and missteps.",
+      "Decided what the system will never do before designing it: never move money, and never store bank logins, full account numbers, card numbers, or SSNs. Every later design choice is checked against that list.",
+      "Built a local MVP that runs on my own computer with a zero-dependency Node server: CSV, OFX and QFX import (last four digits only), deterministic pairing of transfers, card payments and credit draws with reasons, recurring series and overlaps by service type, a review queue of eight finding types, and a paycheck plan fitted to past deposits. It listens on 127.0.0.1 only, needs a per-run token, and makes no outbound calls.",
+      "Added a balance forecast that plans from the day the paycheck lands: it reads ledger balances from the exports, walks each checking and savings account day by day through the next two paychecks against a per-account floor, and lists the bills to pre-fund before the deposit.",
+      "Ran the MVP over my own household's exports, turned what it got wrong into de-identified requirements, and fixed each gap test-first: pending rows that duplicated posted ones, unknown merchants that missed overlaps, provider switches, and two bills from one merchant.",
+      "Kept the engine deterministic: every number comes from rules with reason codes. The LLM will only map unknown merchants and answer questions over totals, as untrusted output, with 12 prompt-injection cases already written as the release gate for the AI layer.",
+      "Synthetic data only. A CI data guard rejects card numbers, routing and account numbers, SSN-shaped values, and secrets, and its own tests document what it misses. Real exports stay in a private folder outside the repo, and every golden case uses a made-up household.",
     ],
     diagram: {
-      label: "Two ingestion paths, Plaid bank sync and n8n receipt parsing, feeding one structured store and Notion",
+      label: "MVP flow: file import, a deterministic engine, a review queue a person works through, and a paycheck plan with a balance forecast",
       stages: [
         { step: "Sources", nodes: [
-          { kind: "external", title: "Bank accounts", detail: "Synced automatically through Plaid" },
-          { kind: "external", title: "Receipts", detail: "Photos or email" },
+          { kind: "data", title: "File import", detail: "CSV, OFX or QFX from each bank and card; built" },
+          { kind: "external", title: "Bank connection", detail: "Read-only aggregator, optional; planned" },
         ] },
-        { step: "Ingest", nodes: [
-          { kind: "code", title: "Transaction sync", detail: "No manual CSV exports" },
-          { kind: "code", title: "n8n workflow", detail: "Capture → parse → structure" },
+        { step: "Clean", nodes: [{ kind: "code", title: "Deterministic engine", detail: "Pairs transfers and card payments, sets aside credit draws, finds recurring charges and overlaps" }], note: "Every exclusion carries a reason the user can open" },
+        { step: "Review", nodes: [
+          { kind: "human", title: "Household decides", detail: "Fixes a label or P2P payee once, confirms switches and moved subscriptions" },
+          { kind: "llm", title: "AI proposals", detail: "Unknown merchants and questions over totals; planned, output schema-checked" },
         ] },
-        { step: "Store", nodes: [{ kind: "data", title: "Structured store", detail: "One place for transactions and line items" }] },
-        { step: "Use", nodes: [{ kind: "output", title: "Notion and reporting", detail: "Next to Gmail, Calendar and Drive planning" }] },
+        { step: "Plan", nodes: [{ kind: "code", title: "Paycheck plan and forecast", detail: "Pay schedule fitted to deposits, day-by-day balance against each account's floor" }] },
+        { step: "Use", nodes: [{ kind: "output", title: "True cash flow", detail: "Real income and spending, overlaps, a cancel checklist, what to pre-fund before payday" }] },
       ],
-      caption: "The routine case runs with no human in the loop; my time goes to the decisions.",
+      caption: "Read-only by design: nothing in the system can move money, the data stays on the computer, and the AI will write only proposals.",
     },
     outcomes: [
-      ["2", "ingestion paths: bank sync and receipts"],
-      ["0", "manual CSV exports"],
-      ["4", "connected tools in the planning stack"],
-      ["Daily", "real use, not a one-time demo"],
+      ["27", "golden tests on a synthetic household, run in CI"],
+      ["91", "tracked issues across six workstreams"],
+      ["4", "detection gaps found on real data and fixed test-first"],
+      ["0", "real transactions in the repo"],
     ],
-    why: "It is the same forward-deployed pattern outside of work: a real problem I feel personally, a bank data API, a workflow engine, and a document-parsing step, running continuously instead of abandoned after the demo worked once. Happy to walk through the implementation live.",
+    findingsTitle: "What planning and building changed",
+    findings: [
+      ["The first price failed the model.", "At the original price, margin and LTV:CAC were too thin once bank-connection fees were counted. The plan now prices higher, caps synced institutions per tier, and keeps the free tier import-only."],
+      ["The bank connection should be optional.", "Walking through my own monthly review showed most of it works from file imports alone, so the MVP is import-only and the review still holds up."],
+      ["Real data found what synthetic data didn't.", "Running the MVP on my own exports surfaced four gaps the made-up household never hit. Each was reproduced as a failing golden test before the fix, and the main household's outputs were checked byte-identical afterward."],
+      ["A forecast is only as good as its anchor.", "Browser testing caught the forecast subtracting rent twice when a typed balance was newer than the last import. The rule now assumes a newer balance already includes bills due in between, and a test holds it."],
+      ["A rule was letting the AI skip the human.", "Auditing the specs against these principles found that an AI merchant mapping could become trusted automatically. Now nothing the model suggests applies until people confirm it."],
+      ["Exact-value scans are not enough for privacy.", "Example numbers and bill days echoing my own finances slipped into drafts more than once and were caught in review before commit. Insights from my household now pass through a de-identified requirements doc, and examples are checked for identifying patterns, not just exact values."],
+    ],
+    next: [
+      "Data-quality rules from the household review: native source wins over linked views, one identity for a reissued card, and source precedence when a summary and an account page disagree.",
+      "Possible duplicate charges, annual renewals coming due, and cumulative price creep in the review queue.",
+      "Discovery interviews and usability sessions on the MVP with a synthetic household.",
+      "AI categorization behind the prompt-injection gate, then an outside security review before any hosted build.",
+    ],
+    why: "It is the forward-deployed pattern carried end to end: a tool I built for a problem I feel every month, run through discovery, security, and design discipline, then shipped as a working MVP and hardened against my own real data the way I would with a customer's. Happy to demo the MVP on the synthetic household and walk through the trade-offs.",
+    notice: "© 2026 Lokapati Bhogela. All rights reserved. Artha.ai, this write-up, its diagrams, and the product plan, specifications, designs and code behind it are the author's original work. They are shared here for portfolio review only. No license is granted to copy, adapt, or use them to build a product or service without written permission.",
   },
 ];
 
@@ -245,7 +266,7 @@ function renderHome() {
   </div></section>
   <section class="section"><div class="container">${metrics()}</div></section>
   <section class="section"><div class="container">
-    <div class="section-heading"><div><span class="eyebrow">Projects</span><h2>Two runnable systems and one live tool.</h2></div><p>Each one runs on a laptop with no secrets, or is a tool I use every day.</p></div>
+    <div class="section-heading"><div><span class="eyebrow">Projects</span><h2>Two runnable systems and one live tool becoming a product.</h2></div><p>Each one runs on a laptop with no secrets, or is a tool I use every day.</p></div>
     <div class="work-grid">${projects.map(projectCard).join("")}</div>
   </div></section>
   <section class="section"><div class="container">
@@ -255,7 +276,7 @@ function renderHome() {
 }
 
 function renderProjects() {
-  main.innerHTML = `<section class="page-hero"><div class="container"><span class="eyebrow">Projects</span><h1>Builds you can run, read, and question.</h1><p class="lede">Agents with a structural human gate, a healthcare RAG system with a real eval harness, and a personal automation stack in daily use.</p></div></section>
+  main.innerHTML = `<section class="page-hero"><div class="container"><span class="eyebrow">Projects</span><h1>Builds you can run, read, and question.</h1><p class="lede">Agents with a structural human gate, a healthcare RAG system with a real eval harness, and a personal finance tool in daily use that is now being planned as a product.</p></div></section>
   <section class="section"><div class="container"><div class="filter-row" aria-label="Filter projects"><button class="filter-button" type="button" aria-pressed="true" data-filter="All">All projects</button>${["Agents", "RAG", "Healthcare", "Automation"].map((filter) => `<button class="filter-button" type="button" aria-pressed="false" data-filter="${filter}">${filter}</button>`).join("")}</div><div class="work-grid">${projects.map(projectCard).join("")}</div></div></section>`;
   document.querySelectorAll("[data-filter]").forEach((button) => button.addEventListener("click", () => {
     const filter = button.dataset.filter;
@@ -275,10 +296,12 @@ function projectExtras(item) {
     html += `<section class="detail-section"><h2>What the eval caught</h2><ol class="lesson-list">${item.lessons.map(([title, body]) => `<li><strong>${title}</strong> ${body}</li>`).join("")}</ol></section>`;
     html += `<section class="detail-section"><h2>Per-question results</h2><div class="skills-table-wrap"><table class="skills-table eval-table"><thead><tr><th>ID</th><th>Question</th><th>Reciprocal rank</th><th>Keyword coverage</th></tr></thead><tbody>${item.evalRows.map(([id, q, rr, kw]) => `<tr><td>${id}</td><td>${q}</td><td class="num">${rr}</td><td class="num${kw === "0%" ? " miss" : ""}">${kw}</td></tr>`).join("")}</tbody></table></div><p style="font-size:0.78rem;color:var(--ink-faint);margin-top:0.9rem">Extractive mode, no API key set. All policy documents are synthetic, written for this demo.</p></section>`;
   }
-  if (item.next) html += `<section class="detail-section"><h2>What I'd harden next</h2><ul>${item.next.map((n) => `<li>${n}</li>`).join("")}</ul></section>`;
+  if (item.findings) html += `<section class="detail-section"><h2>${item.findingsTitle || "What the planning changed"}</h2><ol class="lesson-list">${item.findings.map(([title, body]) => `<li><strong>${title}</strong> ${body}</li>`).join("")}</ol></section>`;
+  if (item.next) html += `<section class="detail-section"><h2>${item.findings ? "What comes next" : "What I'd harden next"}</h2><ul>${item.next.map((n) => `<li>${n}</li>`).join("")}</ul></section>`;
   if (item.production) html += `<section class="detail-section"><h2>In production</h2><div class="scope-note"><strong>Clean-room reconstruction.</strong><br>${item.production}</div></section>`;
   if (item.skills) html += `<section class="detail-section"><h2>Skill pack sample</h2><p>Five of the 13 reusable PO/PM skills I run day to day, written as standalone Markdown skill definitions.</p>${tagList(item.skills)}</section>`;
   if (item.why) html += `<section class="detail-section"><h2>Why it's here</h2><p>${item.why}</p></section>`;
+  if (item.notice) html += `<section class="detail-section rights-notice" aria-label="Copyright notice"><h2>Copyright</h2><p>${item.notice}</p></section>`;
   return html;
 }
 
@@ -293,7 +316,7 @@ function renderProject(slug) {
     <section class="detail-section"><h2>By the numbers</h2><div class="outcomes-grid">${item.outcomes.map(([value, label]) => `<div class="outcome-card"><span class="outcome-value">${value}</span><span class="outcome-label">${label}</span></div>`).join("")}</div></section>
     ${projectExtras(item)}
     ${item.run ? `<section class="detail-section"><h2>Run it</h2>${code(item.run)}<div class="button-row"><a class="button button-primary" href="${REPO}/${item.slug}" target="_blank" rel="noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a></div></section>` : ""}
-  </article><aside class="detail-sidebar"><div class="side-label">More projects</div><div class="side-list">${projects.filter((o) => o.slug !== item.slug).map((o) => `<a href="#/projects/${o.slug}">${o.number} · ${o.kicker}</a>`).join("")}</div><div class="side-label">Companion portfolios</div><div class="side-list"><a href="https://blpatnaik31.github.io/tpm/">TPM: delivery outcomes →</a><a href="https://blpatnaik31.github.io/arch/">Architecture: design decisions →</a></div></aside></div>`;
+  </article><aside class="detail-sidebar"><div class="side-label">More projects</div><div class="side-list">${projects.filter((o) => o.slug !== item.slug).map((o) => `<a href="#/projects/${o.slug}">${o.number} · ${o.kicker}</a>`).join("")}</div><div class="side-label">Program delivery</div><div class="side-list"><a href="https://blpatnaik31.github.io/tpm/">TPM portfolio →</a></div></aside></div>`;
 }
 
 function renderPrinciples() {
